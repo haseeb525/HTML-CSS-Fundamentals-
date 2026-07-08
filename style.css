@@ -1,0 +1,153 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: sans-serif;
+    font-size: clamp(14px, 2%, 18px);
+    background-color: #f8fafc;
+    color: #1e293b;
+    line-height: 24px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+h1 { 
+    font-size: clamp(24px, 4%, 36px); 
+}
+h2 { 
+    font-size: clamp(20px, 3%, 28px); 
+    color: #0f172a; 
+}
+h3 { 
+    font-size: clamp(16px, 2%, 22px); 
+}
+
+/* ==========================================
+   2. HEADER & NAVIGATION
+   ========================================== */
+.top-box {
+    background-color: #0f172a;
+    color: white;
+    padding: clamp(15px, 3%, 30px);
+}
+
+.top-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.menu-list {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.menu-list a {
+    color: #cbd5e1;
+    text-decoration: none;
+}
+
+.menu-list a:hover {
+    color: white;
+}
+
+/* ==========================================
+   3. MAIN CONTENT AREA (GRID LAYOUT)
+   ========================================== */
+.main-area {
+    max-width: 1100px;
+    width: 100%;
+    margin: 20px auto;
+    padding: 0 15px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    
+    /* Bachi vertical space occupy karega taaki footer automatic bottom pe chala jaye */
+    flex: 1; 
+}
+
+/* Inside Grid Cards Setup */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.box {
+    background: white;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    grid-column: span 12;
+}
+
+.side-box {
+    background-color: #f1f5f9;
+    padding: 20px;
+    border-radius: 6px;
+}
+
+/* ==========================================
+   4. FOOTER (BOTTOM STICKY)
+   ========================================== */
+.bottom-box {
+    background-color: #0f172a;
+    color: #64748b;
+    text-align: center;
+    padding: 20px;
+    margin-top: auto; /* Footer ko hamesha bottom par rakhega */
+}
+
+/* ==========================================
+   5. RESPONSIVE MEDIA QUERIES
+   ========================================== */
+@media (min-width: 576px) {
+    .top-container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+@media (min-width: 768px) {
+    .box {
+        grid-column: span 6; 
+    }
+}
+
+@media (min-width: 1024px) {
+    .main-area {
+        grid-template-columns: repeat(12, 1fr); 
+        /* 'align-items: end' ko hata kar 'start' kar dein taaki content upar chala jaye */
+        align-items: start; 
+    }
+    
+    /* System Overview section */
+    section.left-side {
+        grid-column: span 9;
+        order: 2; 
+    }
+    
+    /* Side box layout */
+    aside.left-side {
+        grid-column: span 3;
+        order: 1; 
+        
+        /* Side Box ko un teen cards ke barabar laane ke liye upar top margin denge */
+        margin-top: 76px; 
+    }
+    
+    .box {
+        grid-column: span 4; 
+    }
+}
